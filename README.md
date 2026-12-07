@@ -2,81 +2,103 @@
 
 **Empresa:** Silveira & Ritter – Peças e Auto Center  
 **Desenvolvedor:** Denver Ritter  
-**Etapa:** Primeira etapa — documentação e proposta do aplicativo  
-**Plataforma prevista:** Android
+**Plataforma:** Android  
+**Etapas:** documentação (primeira etapa) e implementação inicial (segunda etapa)
 
 ## 1. Apresentação
 
-O **S&R Auto – Central Automotiva Digital** é uma proposta de aplicativo móvel para aproximar a Silveira & Ritter de seus clientes, organizar informações de veículos e serviços e apoiar a administração dos atendimentos.
+O **S&R Auto – Central Automotiva Digital** é um aplicativo móvel para aproximar a Silveira & Ritter de seus clientes, organizar informações de veículos e serviços e apoiar a administração dos atendimentos.
 
-O aplicativo prevê dois perfis de acesso: cliente e administrador. O cliente poderá consultar serviços, cadastrar veículos, solicitar agendamentos e acompanhar atendimentos. A administração poderá gerenciar clientes, veículos, serviços, agenda e registros de atendimento.
+## 2. Documentação da primeira etapa
 
-A proposta prevê banco de dados local SQLite e sincronização com uma API quando houver conexão com a internet.
+A proposta, requisitos, público-alvo, tecnologias, modelagem, banco planejado e wireframes continuam disponíveis em `docs/` e `wireframes/`.
 
-## 2. Problema e solução
+- [Nome, objetivo e problema](docs/01-projeto-objetivo-problema.md)
+- [Público-alvo e requisitos](docs/02-publico-alvo-requisitos.md)
+- [Características e funcionalidades](docs/03-caracteristicas-funcionalidades.md)
+- [Tecnologias](docs/04-tecnologias.md)
+- [Modelo ER planejado](docs/05-modelo-er.md)
+- [Banco local SQLite](docs/06-banco-local-sqlite.md)
+- [Design e wireframes](docs/07-design-wireframes.md)
+- [Geração do APK](docs/08-geracao-apk.md)
+- [Avaliação por pares](docs/09-avaliacao-por-pares.md)
+- [Implementação da segunda etapa](docs/10-implementacao-segunda-etapa.md)
 
-A dispersão de informações de clientes, veículos, agendamentos e serviços pode dificultar o acompanhamento do relacionamento e do histórico dos veículos. O S&R Auto propõe centralizar essas informações em um aplicativo Android, oferecendo recursos de consulta e gerenciamento adequados a cada perfil de usuário.
+## 3. Código-fonte da segunda etapa
 
-## 3. Público-alvo
+O aplicativo foi iniciado em Flutter/Dart, com organização em:
 
-- Clientes da Silveira & Ritter – Peças e Auto Center.
-- Proprietários de automóveis e motocicletas.
-- Administradores e responsáveis pelo atendimento da empresa.
+```text
+lib/
+  main.dart
+  database/
+    app_database.dart
+  screens/
+    login_screen.dart
+    register_screen.dart
+    home_screen.dart
+    services_screen.dart
+    vehicles_screen.dart
+    appointment_form_screen.dart
+    appointments_screen.dart
+test/
+.github/workflows/build-apk.yml
+```
 
-## 4. Funcionalidades previstas
+### Funcionalidades disponíveis no código
+- Login local com perfis cliente e administrador.
+- Cadastro local de clientes.
+- Consulta de serviços e cadastro de serviços pelo administrador.
+- Cadastro e consulta de veículos.
+- Solicitação de agendamento com veículo, serviço, data, horário e observações.
+- Consulta dos agendamentos do cliente.
+- Gestão administrativa de status dos agendamentos.
+- Consulta de clientes pelo administrador.
 
-### Área do cliente
-- Cadastro e autenticação.
-- Cadastro e gerenciamento dos próprios veículos.
-- Consulta ao catálogo de serviços.
-- Solicitação e acompanhamento de agendamentos.
-- Consulta ao histórico de atendimentos disponibilizado pela empresa.
-- Visualização do perfil e do estado de sincronização.
+## 4. Banco de dados
 
-### Área administrativa
-- Gerenciamento de clientes e veículos.
-- Cadastro e atualização do catálogo de serviços.
-- Controle de agendamentos.
-- Registro de atendimentos e serviços executados.
-- Consulta de indicadores administrativos.
+A implementação local atual cria cinco tabelas: `users`, `vehicles`, `services`, `appointments` e `work_orders`. Os relacionamentos e restrições estão no código `lib/database/app_database.dart`.
 
-## 5. Documentação da primeira etapa
+A modelagem de oito tabelas documentada na primeira etapa representa o planejamento original; o esquema implementado nesta versão é o de cinco tabelas indicado acima.
 
-A documentação está organizada na pasta `docs/`:
+## 5. Como executar
 
-1. [Nome, objetivo e problema](docs/01-projeto-objetivo-problema.md)
-2. [Público-alvo e requisitos de usuário](docs/02-publico-alvo-requisitos.md)
-3. [Características e funcionalidades](docs/03-caracteristicas-funcionalidades.md)
-4. [Tecnologias, linguagens e bibliotecas](docs/04-tecnologias.md)
-5. [Modelo entidade-relacionamento](docs/05-modelo-er.md)
-6. [Construção e implementação do banco SQLite](docs/06-banco-local-sqlite.md)
-7. [Design e wireframes das telas](docs/07-design-wireframes.md)
-8. [Geração do arquivo APK](docs/08-geracao-apk.md)
-9. [Avaliação por pares](docs/09-avaliacao-por-pares.md)
+Requisitos: Flutter SDK estável, Android Studio/Android SDK e emulador ou dispositivo Android.
 
-## 6. Banco de dados local
+```bash
+flutter create . --platforms=android
+flutter pub get
+flutter doctor
+flutter run
+```
 
-O banco de dados previsto é o SQLite, acessado no Flutter pelo pacote `sqflite`. A modelagem contém oito tabelas, com tipos de dados, chaves primárias, chaves estrangeiras, restrições e relacionamentos. A documentação detalhada está em [05-modelo-er.md](docs/05-modelo-er.md) e [06-banco-local-sqlite.md](docs/06-banco-local-sqlite.md).
+Contas de demonstração:
+- Cliente: `cliente@srauto.com` / `123456`
+- Administrador: `admin@srauto.com` / `123456`
 
-## 7. Wireframes
+## 6. Gerar APK
 
-Os wireframes em SVG estão disponíveis na pasta [`wireframes/`](wireframes/). O conjunto contém 17 telas planejadas, incluindo uma tela “Sobre o aplicativo” com a identificação do desenvolvedor **Denver Ritter**. A relação completa está em [07-design-wireframes.md](docs/07-design-wireframes.md).
+```bash
+flutter build apk --release
+```
 
-## 8. Geração do APK
+O APK será gerado em `build/app/outputs/flutter-apk/app-release.apk`.
 
-A documentação apresenta o procedimento previsto para gerar o APK Android com Flutter, incluindo o comando `flutter build apk --release`. A geração ocorrerá em etapa posterior, após a implementação e os testes. Consulte [08-geracao-apk.md](docs/08-geracao-apk.md).
+O workflow `.github/workflows/build-apk.yml` permite compilar pelo GitHub Actions. Abra **Actions → Build Android APK** e baixe o artefato `sr-auto-apk` após a execução terminar com sucesso.
 
-## 9. Escopo desta entrega
+## 7. Limitações conhecidas
 
-Esta primeira etapa contempla a proposta do aplicativo, o problema e a solução, público-alvo, requisitos, funcionalidades, tecnologias, modelagem e plano de implementação do banco local, wireframes e procedimento previsto para geração do APK.
+Esta versão é local/offline. API remota, sincronização entre dispositivos, notificações, recuperação de senha e autenticação segura de produção ainda não estão implementadas. As senhas em texto simples e as contas de demonstração são exclusivamente acadêmicas e não devem ser usadas em produção.
 
-**Não fazem parte desta entrega:** aplicativo implementado, API operacional ou APK compilado. Esses itens serão desenvolvidos nas próximas etapas.
+O APK e os testes funcionais precisam ser executados e validados em um ambiente com Flutter e Android SDK.
 
-## 10. Identificação
+## 8. Vídeo demonstrativo
+
+O vídeo de até dois minutos será gravado e publicado como não listado no YouTube. Inserir o link aqui após a gravação.
+
+## 9. Identificação
 
 **Projeto:** S&R Auto – Central Automotiva Digital  
 **Desenvolvedor:** Denver Ritter  
 **Empresa:** Silveira & Ritter – Peças e Auto Center  
 **Disciplina:** Projeto Integrador VI-B
-
-*Projeto desenvolvido individualmente por Denver Ritter.*
