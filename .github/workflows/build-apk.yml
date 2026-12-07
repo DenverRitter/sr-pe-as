@@ -18,6 +18,8 @@ jobs:
         run: flutter create . --platforms=android
       - name: Instalar dependências
         run: flutter pub get
+      - name: Remover teste padrão do template Flutter
+        run: rm -f test/widget_test.dart
       - name: Executar testes automatizados
         run: flutter test
       - name: Compilar APK
