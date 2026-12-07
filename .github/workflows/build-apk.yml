@@ -1,0 +1,29 @@
+name: Build Android APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Gerar estrutura Android
+        run: flutter create . --platforms=android
+      - name: Instalar dependências
+        run: flutter pub get
+      - name: Compilar APK
+        run: flutter build apk --release
+      - name: Publicar artefato
+        uses: actions/upload-artifact@v4
+        with:
+          name: sr-auto-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+          retention-days: 30
