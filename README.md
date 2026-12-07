@@ -3,7 +3,7 @@
 **Empresa:** Silveira & Ritter – Peças e Auto Center  
 **Desenvolvedor:** Denver Ritter  
 **Plataforma:** Android  
-**Etapas:** documentação (primeira etapa) e implementação inicial (segunda etapa)
+**Tecnologias:** Flutter, Dart e SQLite
 
 ## 1. Apresentação
 
@@ -11,9 +11,9 @@ O **S&R Auto – Central Automotiva Digital** é um aplicativo móvel para aprox
 
 ## 2. Documentação da primeira etapa
 
-A proposta, requisitos, público-alvo, tecnologias, modelagem, banco planejado e wireframes continuam disponíveis em `docs/` e `wireframes/`.
+A proposta, requisitos, público-alvo, tecnologias, modelagem, banco planejado e wireframes estão em `docs/` e `wireframes/`.
 
-- [Nome, objetivo e problema](docs/01-projeto-objetivo-problema.md)
+- [Objetivo e problema](docs/01-projeto-objetivo-problema.md)
 - [Público-alvo e requisitos](docs/02-publico-alvo-requisitos.md)
 - [Características e funcionalidades](docs/03-caracteristicas-funcionalidades.md)
 - [Tecnologias](docs/04-tecnologias.md)
@@ -23,45 +23,31 @@ A proposta, requisitos, público-alvo, tecnologias, modelagem, banco planejado e
 - [Geração do APK](docs/08-geracao-apk.md)
 - [Avaliação por pares](docs/09-avaliacao-por-pares.md)
 - [Implementação da segunda etapa](docs/10-implementacao-segunda-etapa.md)
+- [Checklist de entrega e situação final](docs/11-entrega-final.md)
 
-## 3. Código-fonte da segunda etapa
+## 3. Código-fonte
 
-O aplicativo foi iniciado em Flutter/Dart, com organização em:
+O aplicativo Flutter está organizado em `lib/`:
+- `main.dart`: inicialização e tema.
+- `database/app_database.dart`: banco SQLite e operações.
+- `screens/`: telas de login, cadastro, início, serviços, veículos e agendamentos.
 
-```text
-lib/
-  main.dart
-  database/
-    app_database.dart
-  screens/
-    login_screen.dart
-    register_screen.dart
-    home_screen.dart
-    services_screen.dart
-    vehicles_screen.dart
-    appointment_form_screen.dart
-    appointments_screen.dart
-test/
-.github/workflows/build-apk.yml
-```
+## 4. Funcionalidades implementadas
 
-### Funcionalidades disponíveis no código
-- Login local com perfis cliente e administrador.
+- Login local com perfis de cliente e administrador.
 - Cadastro local de clientes.
-- Consulta de serviços e cadastro de serviços pelo administrador.
+- Consulta do catálogo e cadastro administrativo de serviços.
 - Cadastro e consulta de veículos.
 - Solicitação de agendamento com veículo, serviço, data, horário e observações.
 - Consulta dos agendamentos do cliente.
-- Gestão administrativa de status dos agendamentos.
+- Gestão administrativa dos status dos agendamentos.
 - Consulta de clientes pelo administrador.
 
-## 4. Banco de dados
+## 5. Banco de dados
 
-A implementação local atual cria cinco tabelas: `users`, `vehicles`, `services`, `appointments` e `work_orders`. Os relacionamentos e restrições estão no código `lib/database/app_database.dart`.
+A implementação atual cria cinco tabelas: `users`, `vehicles`, `services`, `appointments` e `work_orders`. As chaves estrangeiras são habilitadas no SQLite. O modelo implementado está descrito em `docs/10-implementacao-segunda-etapa.md`; a modelagem mais ampla da primeira etapa permanece como planejamento.
 
-A modelagem de oito tabelas documentada na primeira etapa representa o planejamento original; o esquema implementado nesta versão é o de cinco tabelas indicado acima.
-
-## 5. Como executar
+## 6. Como executar
 
 Requisitos: Flutter SDK estável, Android Studio/Android SDK e emulador ou dispositivo Android.
 
@@ -72,31 +58,25 @@ flutter doctor
 flutter run
 ```
 
-Contas de demonstração:
+Contas demonstrativas:
 - Cliente: `cliente@srauto.com` / `123456`
 - Administrador: `admin@srauto.com` / `123456`
 
-## 6. Gerar APK
+## 7. Testes e APK
 
-```bash
-flutter build apk --release
-```
+O workflow `.github/workflows/build-apk.yml` executa `flutter test`, compila o APK em modo release e publica o artefato `sr-auto-apk`. Para obter a versão mais recente, acesse **Actions → Build Android APK → execução mais recente → Artifacts**.
 
-O APK será gerado em `build/app/outputs/flutter-apk/app-release.apk`.
+O APK já foi compilado com sucesso em uma execução anterior do workflow. A cada novo commit, o workflow volta a executar os testes e a compilação. O sucesso da compilação confirma a geração do pacote Android, mas não substitui o teste funcional em aparelho ou emulador.
 
-O workflow `.github/workflows/build-apk.yml` permite compilar pelo GitHub Actions. Abra **Actions → Build Android APK** e baixe o artefato `sr-auto-apk` após a execução terminar com sucesso.
+## 8. Limitações conhecidas
 
-## 7. Limitações conhecidas
+Esta versão funciona localmente/offline. API remota, sincronização entre dispositivos, notificações, recuperação de senha e autenticação segura de produção não estão implementadas. As senhas em texto simples e as contas de demonstração são exclusivamente acadêmicas e não devem ser usadas em produção.
 
-Esta versão é local/offline. API remota, sincronização entre dispositivos, notificações, recuperação de senha e autenticação segura de produção ainda não estão implementadas. As senhas em texto simples e as contas de demonstração são exclusivamente acadêmicas e não devem ser usadas em produção.
+## 9. Vídeo demonstrativo
 
-O APK e os testes funcionais precisam ser executados e validados em um ambiente com Flutter e Android SDK.
+**Pendente:** gravar um vídeo de até dois minutos mostrando a organização do repositório, trechos do código, banco SQLite e aplicativo em execução no emulador. Publicar no YouTube como não listado e inserir o link em `docs/11-entrega-final.md`.
 
-## 8. Vídeo demonstrativo
-
-O vídeo de até dois minutos será gravado e publicado como não listado no YouTube. Inserir o link aqui após a gravação.
-
-## 9. Identificação
+## 10. Identificação
 
 **Projeto:** S&R Auto – Central Automotiva Digital  
 **Desenvolvedor:** Denver Ritter  
