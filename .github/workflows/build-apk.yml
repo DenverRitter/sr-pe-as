@@ -18,6 +18,8 @@ jobs:
         run: flutter create . --platforms=android
       - name: Instalar dependências
         run: flutter pub get
+      - name: Executar testes automatizados
+        run: flutter test
       - name: Compilar APK
         run: flutter build apk --release
       - name: Publicar artefato
