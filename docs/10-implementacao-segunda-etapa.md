@@ -12,17 +12,24 @@ O código Flutter está em `lib/`. O banco SQLite local é criado pela classe `A
 - Consulta de clientes pelo administrador.
 
 ## Banco local
-Tabelas: `users`, `vehicles`, `services`, `appointments` e `work_orders`. As chaves estrangeiras são habilitadas com `PRAGMA foreign_keys = ON`.
+A implementação cria cinco tabelas:
+1. `users`: contas de clientes e administradores.
+2. `vehicles`: veículos vinculados aos usuários.
+3. `services`: catálogo de serviços.
+4. `appointments`: agendamentos que relacionam usuário, veículo e serviço.
+5. `work_orders`: ordens de serviço relacionadas aos agendamentos.
 
-## Execução
+As chaves estrangeiras são habilitadas com `PRAGMA foreign_keys = ON`. Cada tabela possui chave primária e os campos necessários ao seu propósito. O esquema efetivamente implementado é o descrito acima; a modelagem mais ampla da primeira etapa é o planejamento original.
+
+## Execução local
 ```bash
 flutter create . --platforms=android
 flutter pub get
 flutter run
 ```
 
-## APK
-O workflow `.github/workflows/build-apk.yml` compila o APK em GitHub Actions. Abra Actions, execute Build Android APK e baixe o artefato `sr-auto-apk`.
+## Testes e APK
+O workflow `.github/workflows/build-apk.yml` executa `flutter test` e depois `flutter build apk --release`. O arquivo gerado é publicado como artefato `sr-auto-apk` na execução do GitHub Actions. A compilação de release já foi concluída com sucesso em execução anterior.
 
 ## Limitações
-Esta versão usa SQLite offline. API, sincronização remota, notificações e autenticação de produção não estão implementadas. As senhas em texto simples e contas padrão são exclusivamente demonstrativas. O APK e os testes precisam ser executados e validados antes da entrega final.
+Esta versão usa SQLite offline. API, sincronização remota, notificações, recuperação de senha e autenticação segura de produção não estão implementadas. As senhas em texto simples e contas padrão são exclusivamente demonstrativas. A compilação automatizada não substitui testes de uso em aparelho ou emulador.
